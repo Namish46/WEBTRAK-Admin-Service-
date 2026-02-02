@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: admin
+
+  main:
+    allow-bean-definition-overriding: true
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/webtrak_admin
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: admin
+    generate-ddl: true
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+server:
+  port: 8082
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+webtrak:
+  auth:
+    url: ${AUTH_SERVICE_URL:http://localhost:8081}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:WebtrakJwtSecretKeyForSigningTokensMustBeLongEnough256Bits}
+
+kafka:
+  topics:
+    leave-request: leave-request-created
+    leave-approved: leave-approved
+    leave-rejected: leave-rejected
+    leave-reminder: leave-reminder
+    time-log: time-log-default
